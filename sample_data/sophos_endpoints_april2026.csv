@@ -1,0 +1,9 @@
+hostname,endpoint_status,last_seen,os,sophos_version,protection_status
+MUR-WORKST-001,Protected,2026-04-30,Windows 11,2024.1.2,protected
+MUR-WORKST-002,Protected,2026-04-30,Windows 11,2024.1.2,protected
+MUR-WORKST-003,Stale,2026-03-10,Windows 10,2023.4.1,stale
+MUR-WORKST-004,Unprotected,2026-01-01,Windows 10,,unprotected
+MUR-WORKST-005,Protected,2026-04-29,Windows 11,2024.1.2,protected
+MUR-WORKST-006,Stale,2026-02-28,Windows 10,2023.2.0,stale
+MUR-SERVER-DC1,Protected,2026-04-30,Windows Server 2022,2024.1.2,protected
+MUR-SERVER-DC2,Protected,2026-04-30,Windows Server 2022,2024.1.2,protected
