@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-audit-logs-analysis  —  ICT log analysis and dashboard generator
+audit-logs-analysis  -  ICT log analysis and dashboard generator
 Automatically detects Cisco Meraki, Sophos, and Microsoft 365 log files
 in the current directory and produces a styled Excel dashboard.
 
@@ -32,7 +32,7 @@ from builders.excel import build_workbook
 def parse_args():
     p = argparse.ArgumentParser(
         prog="analyse.py",
-        description="ICT log analysis — Meraki, Sophos, M365 and more",
+        description="ICT log analysis - Meraki, Sophos, M365 and more",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
         add_help=False,
@@ -91,7 +91,7 @@ def main():
 
     build_workbook(detected, months, out_path)
 
-    print(f"  Done — {out_path.name}\n")
+    print(f"  Done - {out_path.name}\n")
 
 
 if __name__ == "__main__":

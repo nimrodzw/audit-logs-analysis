@@ -11,15 +11,15 @@ def build_summary(wb, all_data: dict, detected: list, period: str):
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = NAVY
 
-    write(ws, 1, 1, f"ICT Log Analysis — Executive Summary", bold=True, color=NAVY, sz=16, border=False)
+    write(ws, 1, 1, f"ICT Log Analysis - Executive Summary", bold=True, color=NAVY, sz=16, border=False)
     subtitle(ws, 2, 1, f"Period: {period}  |  Generated from {len(detected)} log file(s)  |  KPMG Advisory Services")
 
     section_title(ws, 4, 1, "Files Analysed")
     header(ws, 5, ["File", "Source Type", "Records", "Sheets Generated"])
     sheet_map = {
-        "meraki": "Meraki – Network Traffic, Content Filtering, Network Health",
-        "sophos": "Sophos – Endpoint Coverage, Alert Backlog",
-        "m365": "M365 – Email & Compliance",
+        "meraki": "Meraki - Network Traffic, Content Filtering, Network Health",
+        "sophos": "Sophos - Endpoint Coverage, Alert Backlog",
+        "m365": "M365 - Email & Compliance",
         "activedirectory": "Other Logs",
         "firewall": "Other Logs",
         "syslog": "Other Logs",
@@ -50,22 +50,22 @@ def build_summary(wb, all_data: dict, detected: list, period: str):
             findings.append(("Network", f"{meraki['vlan_conflicts']} IP/VLAN conflicts in event log", "High",
                               "Audit VLAN assignments and IP allocations"))
         if "DOWN" in meraki.get("wan_status", {}).values():
-            findings.append(("Network", "WAN uplink showing down status — redundancy at risk", "Critical",
+            findings.append(("Network", "WAN uplink showing down status - redundancy at risk", "Critical",
                               "Restore uplink; confirm failover is operational"))
         if meraki.get("total_blocked", 0) > 0:
             findings.append(("Security", f"{meraki['total_blocked']} URLs blocked by content filtering policy",
-                              "Info", "Policy working as intended — review crypto traffic sources"))
+                              "Info", "Policy working as intended - review crypto traffic sources"))
 
     sophos = all_data.get("sophos", {})
     if sophos:
         if sophos.get("open_alerts", 0) > 0:
-            findings.append(("Endpoint", f"{sophos['open_alerts']} open alerts in Sophos — backlog not cleared",
+            findings.append(("Endpoint", f"{sophos['open_alerts']} open alerts in Sophos - backlog not cleared",
                               "High", "Triage alerts by severity; prioritise High/Critical"))
         if sophos.get("endpoints_unprotected", 0) > 0:
             findings.append(("Endpoint", f"{sophos['endpoints_unprotected']} endpoints have no Sophos protection",
                               "Critical", "Reinstall agent immediately on unprotected devices"))
         if sophos.get("endpoints_stale", 0) > 0:
-            findings.append(("Endpoint", f"{sophos['endpoints_stale']} endpoints stale — no check-in for 14+ days",
+            findings.append(("Endpoint", f"{sophos['endpoints_stale']} endpoints stale - no check-in for 14+ days",
                               "High", "Reconnect or decommission stale endpoints"))
 
     m365 = all_data.get("m365", {})
@@ -75,7 +75,7 @@ def build_summary(wb, all_data: dict, detected: list, period: str):
                               "High", "Enforce update channel; address 52+ known CVEs"))
 
     if not findings:
-        findings.append(("General", "Log data parsed — refer to individual sheets for detailed analysis",
+        findings.append(("General", "Log data parsed - refer to individual sheets for detailed analysis",
                          "Info", "Review each tab for source-specific findings"))
 
     sev_colors = {"Critical": RED, "High": AMBER, "Medium": COBALT, "Low": GREEN, "Info": COBALT}

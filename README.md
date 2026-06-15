@@ -1,6 +1,6 @@
 # audit-logs-analysis
 
-ICT log analysis tool for IT auditors and IT teams. Drop your log files in a directory, run the script, get a structured Excel dashboard — no configuration required.
+ICT log analysis tool for IT auditors and IT teams. Drop your log files in a directory, run the script, get a structured Excel dashboard - no configuration required.
 
 Supports Cisco Meraki, Sophos Central, Microsoft 365, Active Directory, syslog, firewall logs, and generic CSV/JSON/log formats.
 
@@ -43,7 +43,7 @@ python analyse.py -h
 
 `.csv` · `.log` · `.json` · `.txt` · `.xlsx` · `.xml` · `.syslog` · `.tsv`
 
-Files are classified automatically from their name and content. You can mix formats freely — all files in the directory are picked up in one run.
+Files are classified automatically from their name and content. You can mix formats freely - all files in the directory are picked up in one run.
 
 ---
 
@@ -57,7 +57,7 @@ Files are classified automatically from their name and content. You can mix form
 | Active Directory | `active_directory`, `gpo`, `domain_controller`, `logon` in filename or content |
 | Syslog | `syslog`, `kern.`, `auth.` in filename or content |
 | Firewall | `firewall`, `iptables`, `fortigate`, `src_ip`, `dst_ip` in filename or content |
-| Generic | Anything else — still processed and charted |
+| Generic | Anything else - still processed and charted |
 
 ---
 
@@ -66,13 +66,13 @@ Files are classified automatically from their name and content. You can mix form
 | Sheet | Contents |
 |---|---|
 | Summary | Files detected, key findings with severity, recommended actions |
-| Meraki – Network Traffic | Top apps by data usage, WAN status, bar chart |
-| Meraki – Content Filtering | Blocks by category, risk level, recommendations |
-| Meraki – Network Health | DHCP/VLAN events, WAN uplink status |
-| Sophos – Endpoint Coverage | Protected/stale/unprotected breakdown, donut chart |
-| Sophos – Alert Backlog | Open alerts by severity, affected devices |
-| M365 – Email & Compliance | TLS coverage, patch compliance, vulnerability exposure |
-| Other Logs – [Source] | Event types, severity distribution, top sources |
+| Meraki - Network Traffic | Top apps by data usage, WAN status, bar chart |
+| Meraki - Content Filtering | Blocks by category, risk level, recommendations |
+| Meraki - Network Health | DHCP/VLAN events, WAN uplink status |
+| Sophos - Endpoint Coverage | Protected/stale/unprotected breakdown, donut chart |
+| Sophos - Alert Backlog | Open alerts by severity, affected devices |
+| M365 - Email & Compliance | TLS coverage, patch compliance, vulnerability exposure |
+| Other Logs - [Source] | Event types, severity distribution, top sources |
 
 ---
 

@@ -8,11 +8,11 @@ from .style import (
 
 
 def build_endpoint_coverage(wb, data: dict, period: str):
-    ws = wb.create_sheet("Sophos – Endpoint Coverage")
+    ws = wb.create_sheet("Sophos - Endpoint Coverage")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = RED
 
-    write(ws, 1, 1, "Sophos Central — Endpoint Protection Coverage", bold=True, color=NAVY, sz=14, border=False)
+    write(ws, 1, 1, "Sophos Central - Endpoint Protection Coverage", bold=True, color=NAVY, sz=14, border=False)
     subtitle(ws, 2, 1, f"Source: Sophos Central Dashboard  |  Period: {period}")
 
     total = data.get("endpoints_total", 0)
@@ -24,10 +24,10 @@ def build_endpoint_coverage(wb, data: dict, period: str):
         total = data["total_events"]
 
     tiles = [
-        ("Total Endpoints", total or "—", NAVY),
-        ("Actively Protected", protected or "—", GREEN),
-        ("Stale (>14 days)", stale or "—", AMBER),
-        ("Unprotected", unprotected or "—", RED),
+        ("Total Endpoints", total or "N/A", NAVY),
+        ("Actively Protected", protected or "N/A", GREEN),
+        ("Stale (>14 days)", stale or "N/A", AMBER),
+        ("Unprotected", unprotected or "N/A", RED),
     ]
     ws.row_dimensions[4].height = 18
     ws.row_dimensions[5].height = 34
@@ -63,7 +63,7 @@ def build_endpoint_coverage(wb, data: dict, period: str):
     for s, cnt in sev.items():
         if s in ("High", "Critical"):
             rows.append((f"{s} Severity Alerts", cnt, s, "Prioritise immediate investigation"))
-    rows.append(("Open Alerts – Total", open_a, "Mixed", "Work through backlog; triage by severity"))
+    rows.append(("Open Alerts - Total", open_a, "Mixed", "Work through backlog; triage by severity"))
     rows.append(("Closed / Resolved Alerts", closed_a, "Resolved", "No action required"))
 
     sev_col_map = {"High": RED, "Critical": RED, "Medium": AMBER, "Low": GREEN,
@@ -81,12 +81,12 @@ def build_endpoint_coverage(wb, data: dict, period: str):
 
 
 def build_alert_backlog(wb, data: dict, period: str):
-    ws = wb.create_sheet("Sophos – Alert Backlog")
+    ws = wb.create_sheet("Sophos - Alert Backlog")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = AMBER
 
-    write(ws, 1, 1, "Sophos Central — Alert Backlog Analysis", bold=True, color=NAVY, sz=14, border=False)
-    subtitle(ws, 2, 1, f"Source: Sophos Central – Alerts  |  Period: {period}")
+    write(ws, 1, 1, "Sophos Central - Alert Backlog Analysis", bold=True, color=NAVY, sz=14, border=False)
+    subtitle(ws, 2, 1, f"Source: Sophos Central - Alerts  |  Period: {period}")
 
     open_a = data.get("open_alerts", 0)
     closed_a = data.get("closed_alerts", 0)
@@ -127,7 +127,7 @@ def build_alert_backlog(wb, data: dict, period: str):
     sev_start = 9 + len(sev_rows) + 1
     data_ref = Reference(ws, min_col=2, min_row=8, max_row=8 + len(sev_rows))
     cat_ref = Reference(ws, min_col=1, min_row=9, max_row=8 + len(sev_rows))
-    bar_chart(ws, "F7", data_ref, cat_ref, f"Alert Severity Breakdown — {period}",
+    bar_chart(ws, "F7", data_ref, cat_ref, f"Alert Severity Breakdown - {period}",
               horizontal=False, color=RED, w=14, h=9)
 
     devices = data.get("devices_affected", [])
@@ -135,11 +135,11 @@ def build_alert_backlog(wb, data: dict, period: str):
         section_title(ws, sev_start, 1, "Affected Devices")
         header(ws, sev_start + 1, ["Device", "Est. Alert Count", "Recommended Action"])
         offenders = data.get("repeat_offenders", [])
-        shown = offenders if offenders else [{"device": d, "count": "—"} for d in devices[:10]]
+        shown = offenders if offenders else [{"device": d, "count": "N/A"} for d in devices[:10]]
         for r, item in enumerate(shown[:10], sev_start + 2):
             bg = row_bg(r)
             write(ws, r, 1, item.get("device", ""), bold=True, bg=bg)
-            write(ws, r, 2, item.get("count", "—"), align="center", bg=bg)
+            write(ws, r, 2, item.get("count", "N/A"), align="center", bg=bg)
             write(ws, r, 3, "Manual clean or rebuild recommended if alerts persist", bg=bg)
 
     set_widths(ws, {"A": 24, "B": 14, "C": 14, "D": 20, "E": 2, "F": 14})

@@ -26,11 +26,11 @@ BLOCK_RISK = {
 
 
 def build_traffic(wb, data: dict, period: str):
-    ws = wb.create_sheet("Meraki – Network Traffic")
+    ws = wb.create_sheet("Meraki - Network Traffic")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = NAVY
 
-    write(ws, 1, 1, f"Cisco Meraki — Network Traffic Analysis", bold=True, color=NAVY, sz=14, border=False)
+    write(ws, 1, 1, f"Cisco Meraki - Network Traffic Analysis", bold=True, color=NAVY, sz=14, border=False)
     subtitle(ws, 2, 1, f"Source: Cisco Meraki Traffic Dashboard  |  Period: {period}")
 
     top_apps = data.get("top_apps") or []
@@ -42,7 +42,7 @@ def build_traffic(wb, data: dict, period: str):
         ("Total Throughput", f"{round(total_usage/1024,2)} TB" if total_usage > 1024 else f"{total_usage} GB", NAVY),
         ("Est. Download", f"{round(download_est/1024,2)} TB" if download_est > 1024 else f"{download_est} GB", BLUE),
         ("Est. Upload", f"{round(upload_est/1024,2)} TB" if upload_est > 1024 else f"{upload_est} GB", COBALT),
-        ("Active Clients", data.get("total_events", "—"), NAVY),
+        ("Active Clients", data.get("total_events", "N/A"), NAVY),
         ("Total Blocked", data.get("total_blocked", 0), RED),
         ("WAN Redundancy", "Verify" if "DOWN" in data.get("wan_status", {}).values() else "OK", AMBER if "DOWN" in data.get("wan_status", {}).values() else GREEN),
     ]
@@ -99,7 +99,7 @@ def build_traffic(wb, data: dict, period: str):
             bg = row_bg(rr)
             write(ws, rr, 1, link, bg=bg)
             color_tag(ws, rr, 2, status)
-            risk = "Single point of failure — restore redundancy" if status == "DOWN" else "Operational"
+            risk = "Single point of failure - restore redundancy" if status == "DOWN" else "Operational"
             write(ws, rr, 3, risk, bg=bg, color=RED if status == "DOWN" else MGREY)
 
     set_widths(ws, {"A": 6, "B": 28, "C": 20, "D": 14, "E": 12, "F": 20, "G": 2, "H": 14})
@@ -107,11 +107,11 @@ def build_traffic(wb, data: dict, period: str):
 
 
 def build_content_filtering(wb, data: dict, period: str):
-    ws = wb.create_sheet("Meraki – Content Filtering")
+    ws = wb.create_sheet("Meraki - Content Filtering")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = RED
 
-    write(ws, 1, 1, "Cisco Meraki — Web Content Filtering & Security", bold=True, color=NAVY, sz=14, border=False)
+    write(ws, 1, 1, "Cisco Meraki - Web Content Filtering & Security", bold=True, color=NAVY, sz=14, border=False)
     subtitle(ws, 2, 1, f"Source: Cisco Meraki Content Filtering Event Log  |  Period: {period}")
 
     blocks = data.get("content_blocks", {})
@@ -120,7 +120,7 @@ def build_content_filtering(wb, data: dict, period: str):
     tiles = [
         ("Total URLs Blocked", total, RED),
         ("Unique Categories", len(blocks), AMBER),
-        ("Highest Volume", next(iter(blocks), "—"), RED),
+        ("Highest Volume", next(iter(blocks), "N/A"), RED),
         ("Events Analysed", data.get("total_events", len(blocks)), NAVY),
     ]
     ws.row_dimensions[4].height = 18
@@ -141,16 +141,16 @@ def build_content_filtering(wb, data: dict, period: str):
         color_tag(ws, r, 4, risk_lbl, {"High": AMBER, "Critical": RED, "Medium": COBALT, "Low": GREEN})
         action = {
             "High": "Investigate repeat sources; possible device compromise",
-            "Critical": "Escalate immediately — investigate source devices",
+            "Critical": "Escalate immediately - investigate source devices",
             "Medium": "Monitor usage patterns; review with management",
-            "Low": "Policy working as intended — continue monitoring",
+            "Low": "Policy working as intended - continue monitoring",
         }.get(risk_lbl, "Review and monitor")
         write(ws, r, 5, action, bg=bg, wrap=True)
 
     if blocks:
         data_ref = Reference(ws, min_col=2, min_row=8, max_row=8 + len(blocks))
         cat_ref = Reference(ws, min_col=1, min_row=9, max_row=8 + len(blocks))
-        bar_chart(ws, "G7", data_ref, cat_ref, f"Content Filtering Blocks — {period}",
+        bar_chart(ws, "G7", data_ref, cat_ref, f"Content Filtering Blocks - {period}",
                   horizontal=True, color=RED, h=10)
 
     set_widths(ws, {"A": 28, "B": 12, "C": 12, "D": 14, "E": 42, "F": 2, "G": 14})
@@ -158,11 +158,11 @@ def build_content_filtering(wb, data: dict, period: str):
 
 
 def build_network_health(wb, data: dict, period: str):
-    ws = wb.create_sheet("Meraki – Network Health")
+    ws = wb.create_sheet("Meraki - Network Health")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = AMBER
 
-    write(ws, 1, 1, "Cisco Meraki — Network Health & Event Log", bold=True, color=NAVY, sz=14, border=False)
+    write(ws, 1, 1, "Cisco Meraki - Network Health & Event Log", bold=True, color=NAVY, sz=14, border=False)
     subtitle(ws, 2, 1, f"Source: Cisco Meraki Network Event Log  |  Period: {period}")
 
     dhcp = data.get("dhcp_problems", 0)
@@ -193,7 +193,7 @@ def build_network_health(wb, data: dict, period: str):
                         "Audit VLAN assignments and IP allocations; reconfigure affected segments"))
     for link, status in wan.items():
         if status == "DOWN":
-            events.append((f"{link} — Down", 1, "Loss of WAN redundancy; single point of failure", "Critical",
+            events.append((f"{link} - Down", 1, "Loss of WAN redundancy; single point of failure", "Critical",
                             "Restore uplink immediately; confirm failover configuration"))
     for ev_type, count in (data.get("event_types") or {}).items():
         events.append((ev_type, count, "Review required", "Medium", "Investigate and remediate"))
@@ -218,7 +218,7 @@ def build_network_health(wb, data: dict, period: str):
             write(ws, rr, 2, cnt, align="center", bg=bg)
         data_ref = Reference(ws, min_col=2, min_row=tbl_end + 2, max_row=tbl_end + 2 + len(events[:10]))
         cat_ref = Reference(ws, min_col=1, min_row=tbl_end + 3, max_row=tbl_end + 2 + len(events[:10]))
-        bar_chart(ws, "G7", data_ref, cat_ref, f"Network Events — {period}", horizontal=True, color=AMBER, h=9)
+        bar_chart(ws, "G7", data_ref, cat_ref, f"Network Events - {period}", horizontal=True, color=AMBER, h=9)
 
     set_widths(ws, {"A": 38, "B": 10, "C": 34, "D": 12, "E": 44, "F": 2, "G": 14})
     freeze(ws)

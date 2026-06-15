@@ -7,11 +7,11 @@ from .style import (
 
 
 def build_m365(wb, data: dict, period: str):
-    ws = wb.create_sheet("M365 – Email & Compliance")
+    ws = wb.create_sheet("M365 - Email & Compliance")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = BLUE
 
-    write(ws, 1, 1, "Microsoft 365 — Email Security & Patch Compliance", bold=True, color=NAVY, sz=14, border=False)
+    write(ws, 1, 1, "Microsoft 365 - Email Security & Patch Compliance", bold=True, color=NAVY, sz=14, border=False)
     subtitle(ws, 2, 1, f"Source: Exchange Online / M365 Admin Centre  |  Period: {period}")
 
     mail = data.get("mail_volume", 0)
@@ -19,12 +19,12 @@ def build_m365(wb, data: dict, period: str):
     tls13_pct = tls.get("TLS 1.3", (0, 0))[1] if tls else 0
     patch = data.get("patch_status", {})
     devices = data.get("managed_devices", 0)
-    vulns = "52+" if patch.get("Behind", 0) > 0 else "—"
+    vulns = "52+" if patch.get("Behind", 0) > 0 else "N/A"
 
     tiles = [
-        ("Inbound Mail Volume", mail or "—", NAVY),
-        ("TLS 1.3 Coverage", f"{tls13_pct}%" if tls else "—", GREEN if tls13_pct > 90 else AMBER),
-        ("Managed Devices", devices or "—", NAVY),
+        ("Inbound Mail Volume", mail or "N/A", NAVY),
+        ("TLS 1.3 Coverage", f"{tls13_pct}%" if tls else "N/A", GREEN if tls13_pct > 90 else AMBER),
+        ("Managed Devices", devices or "N/A", NAVY),
         ("Known Vulnerabilities", vulns, RED if "+" in str(vulns) else GREEN),
     ]
     ws.row_dimensions[4].height = 18
@@ -39,7 +39,7 @@ def build_m365(wb, data: dict, period: str):
         ("Total Inbound Messages", str(mail) if mail else "See source data", "Within expected range", "Good"),
     ]
     for ver, (count, pct) in tls.items():
-        assess = "Strong in-transit encryption" if "1.3" in ver else ("Legacy — monitor" if "1.2" in ver else "Risk — unencrypted mail in transit")
+        assess = "Strong in-transit encryption" if "1.3" in ver else ("Legacy - monitor" if "1.2" in ver else "Risk - unencrypted mail in transit")
         status = "Good" if "1.3" in ver else ("Monitor" if "1.2" in ver else "Action")
         email_rows.append((f"{ver} Coverage", f"{pct}%", assess, status))
     email_rows.append(("Unusual Sending Behaviour", "None detected", "No mail flood or spam indicators", "Good"))
@@ -53,7 +53,7 @@ def build_m365(wb, data: dict, period: str):
         color_tag(ws, r, 4, sts, sts_colors)
 
     patch_start = 10 + len(email_rows) + 1
-    section_title(ws, patch_start, 1, "Microsoft 365 Apps – Patch Compliance")
+    section_title(ws, patch_start, 1, "Microsoft 365 Apps - Patch Compliance")
     header(ws, patch_start + 1, ["Update Status", "Device Count", "% of Estate", "Vulnerability Exposure", "Action"])
 
     current = patch.get("Current", 0)
@@ -61,7 +61,7 @@ def build_m365(wb, data: dict, period: str):
     total_dev = current + behind or devices or 1
     patch_rows = [
         ("Current / Up to Date", current, current / total_dev, "Minimal", "Maintain current update channel"),
-        ("Behind (1+ releases)", behind, behind / total_dev, f"High — {vulns} CVEs", "Enforce update channel; prioritise lagging devices"),
+        ("Behind (1+ releases)", behind, behind / total_dev, f"High - {vulns} CVEs", "Enforce update channel; prioritise lagging devices"),
     ]
     patch_colors = [GREEN, RED]
     for r, (sts, cnt, pct, exp, act) in enumerate(patch_rows, patch_start + 2):
@@ -98,11 +98,11 @@ def build_m365(wb, data: dict, period: str):
 
 def build_generic(wb, data: dict, period: str, source_names: list):
     label = " / ".join(s.upper() for s in source_names) if source_names else "Other"
-    ws = wb.create_sheet(f"Other Logs – {label[:18]}")
+    ws = wb.create_sheet(f"Other Logs - {label[:18]}")
     hide_gridlines(ws)
     ws.sheet_properties.tabColor = MGREY
 
-    write(ws, 1, 1, f"Log Analysis — {label}", bold=True, color=NAVY, sz=14, border=False)
+    write(ws, 1, 1, f"Log Analysis - {label}", bold=True, color=NAVY, sz=14, border=False)
     subtitle(ws, 2, 1, f"Source: {label} Log Files  |  Period: {period}")
 
     total = data.get("total_events", 0)
@@ -134,7 +134,7 @@ def build_generic(wb, data: dict, period: str, source_names: list):
     if ev_types:
         data_ref = Reference(ws, min_col=2, min_row=8, max_row=8 + len(ev_types))
         cat_ref = Reference(ws, min_col=1, min_row=9, max_row=8 + len(ev_types))
-        bar_chart(ws, "E7", data_ref, cat_ref, f"Event Types — {period}",
+        bar_chart(ws, "E7", data_ref, cat_ref, f"Event Types - {period}",
                   horizontal=True, color=NAVY, h=9)
 
     sev_start = 10 + len(ev_types) + 1
